@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3efe4;
+  --paper-2: #e9e3d3;
+  --ink: #17191e;
+  --muted: #565a63;
+  --faint: #787c84;
+  --line: rgba(23, 25, 30, 0.16);
+  --accent: #c8441f;
+  --accent-ink: #9c3214;
+  --ok: #2f6b4f;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+input[type='datetime-local'] {
+  color-scheme: light;
+}
+
+/* ---------- map markers (DOM elements created by maplibre, so global CSS) ---------- */
+
+.gh-marker {
+  box-sizing: border-box;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  user-select: none;
+}
+
+.gh-friend-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.gh-center-marker {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+}
+
+.gh-center-marker::before,
+.gh-center-marker::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+}
+
+.gh-center-marker::before {
+  top: -7px;
+  bottom: -7px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.gh-center-marker::after {
+  left: -7px;
+  right: -7px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.gh-venue-marker {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gh-venue-marker:hover {
+  background: var(--paper-2);
+}
+
+.gh-venue-marker.is-selected {
+  background: var(--accent-ink);
+  color: var(--paper);
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ---------- maplibre chrome ---------- */
+
+.maplibregl-ctrl-group {
+  background: var(--paper) !important;
+  border: 1px solid var(--line);
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--line) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(243, 239, 228, 0.86) !important;
+  color: var(--muted) !important;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace !important;
+  font-size: 9px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--muted) !important;
+}
